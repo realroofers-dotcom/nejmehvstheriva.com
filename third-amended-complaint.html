@@ -807,5 +807,15 @@ document.querySelectorAll('[data-fs]').forEach(function(b){b.onclick=function(){
 })();
 </script>
 <script src="https://adhotbox.com/house.js" defer></script>
+<!-- LISTEN START (listen-1a 2026-12-18, Mark: 'you can create the listen button'): a Listen button that stays in the corner while people read; it presses the big Play button above, so the counter and the remembered place work the same. -->
+<style>.lsn{position:fixed;right:14px;bottom:14px;z-index:70;background:#b3261e;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-family:inherit;font-weight:800;font-size:17px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}.lsn:focus{outline:4px solid #f4b400;outline-offset:2px}.lsn[hidden]{display:none}@media (max-width:480px){.lsn{right:10px;bottom:10px;padding:13px 16px;font-size:16px}}@media print{.lsn{display:none}}</style>
+<button type="button" class="lsn" id="lsn" hidden>&#127911; Listen to the complaint</button>
+<script>(function(){var b=document.getElementById('lsn'),pp=document.getElementById('pp'),au=document.getElementById('au'),box=document.getElementById('listen');if(!b||!pp||!au||!box)return;var inView=true;
+function lab(){b.innerHTML=au.paused?'&#127911; Listen to the complaint':'&#10074;&#10074; Pause the reading';b.setAttribute('aria-label',au.paused?'Listen to the whole complaint':'Pause the reading');}
+function vis(){b.hidden=inView&&au.paused;}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;vis();}).observe(box);}else{inView=false;vis();}
+au.addEventListener('play',function(){lab();vis();});au.addEventListener('pause',function(){lab();vis();});
+b.onclick=function(){pp.click();};lab();vis();})();</script>
+<!-- LISTEN END -->
 </body>
 </html>
