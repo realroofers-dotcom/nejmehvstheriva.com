@@ -101,5 +101,6 @@ ul{padding-left:22px}li{margin:0 0 10px}
         document.addEventListener('play',function(e){if(sent||!e.target||!/ECF-52_reply/.test(e.target.currentSrc||e.target.src||''))return;sent=true;
           fetch(API+'/play?f='+F,{method:'POST'}).then(function(r){return r.json();}).then(show).catch(function(){});},true);})();
 </script>
-<script src="/share.js" defer></script></body>
+<script src="/share.js" defer></script><script src="https://adhotbox.com/house.js" defer></script>
+</body>
 </html>
